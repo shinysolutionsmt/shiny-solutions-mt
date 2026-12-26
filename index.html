@@ -1246,7 +1246,7 @@
 
     let latestSummary = '';
 
-    bookingForm.addEventListener('submit', (e) => {
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       let isValid = true;
 
@@ -1306,6 +1306,14 @@
         `Heard About Us: ${referral}`,
         `Notes: ${notes}`,
       ].join('\n');
+      const formData = new FormData(bookingForm);
+formData.append('estimated_price', document.getElementById('estimate-price')?.textContent.trim() || '');
+formData.append('summary', latestSummary || '');
+fetch('https://formspree.io/f/mqpbwgna', {
+  method: 'POST',
+  body: formData,
+  headers: { 'Accept': 'application/json' }
+}).catch(() => {});
 
       modalSummaryText.textContent = latestSummary;
       smsSendBtn.href = `sms:+14063094975?body=${encodeURIComponent(latestSummary)}`;
