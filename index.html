@@ -1309,10 +1309,11 @@
       const formData = new FormData(bookingForm);
 formData.append('estimated_price', document.getElementById('estimate-price')?.textContent.trim() || '');
 formData.append('summary', latestSummary || '');
-fetch('https://formspree.io/f/mqpbwgna', {
+fetch('[https://formspree.io/f/mqpbwgna](https://formspree.io/f/mqpbwgna)', {
   method: 'POST',
   body: formData,
   headers: { 'Accept': 'application/json' }
+  keepalive: true
 }).catch(() => {});
 
       modalSummaryText.textContent = latestSummary;
