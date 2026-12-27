@@ -6,8 +6,10 @@
   <title>Shiny Solutions MT | Family-Owned Cleaning in Flathead Valley, MT</title>
   <meta name="description" content="Spotless homes & spaces across the Flathead Valley. Family-owned cleaning with 10+ years of experience. Best of Flathead nominee & Best of Columbia Falls winner (2025 & 2026)." />
 
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -17,8 +19,16 @@
       theme: {
         extend: {
           colors: {
-            navy: { DEFAULT: '#2B3B5C', dark: '#1F2B44', light: '#3B4F7A' },
-            sage: { DEFAULT: '#658077', dark: '#4F665E', light: '#819C93' },
+            navy: {
+              DEFAULT: '#2B3B5C',
+              dark: '#1F2B44',
+              light: '#3B4F7A',
+            },
+            sage: {
+              DEFAULT: '#658077',
+              dark: '#4F665E',
+              light: '#819C93',
+            },
             ice: '#EEF3F6',
             slateDark: '#1E293B',
           },
@@ -32,152 +42,342 @@
   </script>
 
   <style>
-    @keyframes twinkle { 0%, 100% { opacity: 0.7; transform: scale(1); } 50% { opacity: 1; transform: scale(1.15); } }
-    .sparkle-anim { animation: twinkle 3s ease-in-out infinite; }
-    .service-radio:checked + .service-card-label { border-color: #2B3B5C; background-color: #EEF3F6; box-shadow: 0 0 0 2px #2B3B5C; }
-    .freq-radio:checked + .freq-pill-label, .pet-radio:checked + .pet-pill-label { background-color: #2B3B5C; color: #FFFFFF; border-color: #2B3B5C; }
-    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, opacity 0.3s ease-out; opacity: 0; }
-    .accordion-item.active .accordion-content { max-height: 500px; opacity: 1; }
-    .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .sparkle-anim {
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    /* Custom selection card states */
+    .service-radio:checked + .service-card-label {
+      border-color: #2B3B5C;
+      background-color: #EEF3F6;
+      box-shadow: 0 0 0 2px #2B3B5C;
+    }
+    .freq-radio:checked + .freq-pill-label,
+    .pet-radio:checked + .pet-pill-label {
+      background-color: #2B3B5C;
+      color: #FFFFFF;
+      border-color: #2B3B5C;
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+      opacity: 0;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
   </style>
 </head>
 <body class="bg-white text-slateDark font-sans antialiased selection:bg-sage/20 selection:text-navy">
 
+  <!-- 1. STICKY NAVIGATION BAR -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
+        <!-- Inline SVG Brand Logo -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none">
           <div class="flex-shrink-0">
             <svg class="w-12 h-11" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M12 40L30 22L48 40V60C48 64 44 67 40 67H20C16 67 12 64 12 60V40Z" fill="#2B3B5C"/>
+              <rect x="16" y="24" width="6" height="10" rx="1" fill="#2B3B5C"/>
+              <rect x="24" y="37" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+              <rect x="31.5" y="37" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+              <rect x="24" y="44.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
+              <rect x="31.5" y="44.5" width="5.5" height="5.5" rx="1" fill="#FFFFFF"/>
               <path d="M47 57L68 25L80 41L87 33L102 57" stroke="#2B3B5C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M77 56L80 47L83 56H77Z" fill="#658077"/>
+              <path d="M84 56L87.5 45L91 56H84Z" fill="#658077"/>
+              <path d="M91.5 56L94.5 48L97.5 56H91.5Z" fill="#658077"/>
               <path d="M16 66C36 79 68 62 104 71" stroke="#2B3B5C" stroke-width="3" stroke-linecap="round"/>
+              <path d="M46 61C65 65 85 59 102 64" stroke="#658077" stroke-width="2" stroke-linecap="round"/>
               <path class="sparkle-anim" d="M30 8L31.5 14.5L38 16L31.5 17.5L30 24L28.5 17.5L22 16L28.5 14.5L30 8Z" fill="#2B3B5C"/>
+              <path d="M10 29L11 33L15 34L11 35L10 39L9 35L5 34L9 33L10 29Z" fill="#658077"/>
+              <path d="M49 28L50 32L54 33L50 34L49 38L48 34L44 33L48 32L49 28Z" fill="#658077"/>
             </svg>
           </div>
           <div class="flex flex-col">
-            <span class="font-display font-extrabold text-xl tracking-tight text-navy leading-none">SHINY SOLUTIONS MT</span>
-            <span class="text-[11px] font-semibold tracking-widest uppercase text-sage mt-1">Flathead Valley, Montana</span>
+            <span class="font-display font-extrabold text-xl tracking-tight text-navy leading-none group-hover:text-navy-light transition-colors">
+              SHINY SOLUTIONS MT
+            </span>
+            <span class="text-[11px] font-semibold tracking-widest uppercase text-sage mt-1">
+              Flathead Valley, Montana
+            </span>
           </div>
         </a>
 
+        <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
-          <a href="#services" class="hover:text-navy">Services</a>
-          <a href="#gallery" class="hover:text-navy">Our Work</a>
-          <a href="#estimate" class="hover:text-navy">Estimate</a>
-          <a href="#reviews" class="hover:text-navy">Reviews</a>
-          <a href="#faq" class="hover:text-navy">Q&amp;A</a>
-          <a href="#contact" class="hover:text-navy">Contact</a>
-          <a href="#estimate" class="px-5 py-2.5 rounded-xl bg-navy text-white font-semibold hover:bg-navy-dark">Get Estimate</a>
+          <a href="#services" class="hover:text-navy transition-colors">Services</a>
+          <a href="#gallery" class="hover:text-navy transition-colors">Our Work</a>
+          <a href="#estimate" class="hover:text-navy transition-colors">Estimate</a>
+          <a href="#reviews" class="hover:text-navy transition-colors">Reviews</a>
+          <a href="#faq" class="hover:text-navy transition-colors">Q&amp;A</a>
+          <a href="#contact" class="hover:text-navy transition-colors">Contact</a>
+          <a href="#estimate" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-navy text-white font-semibold hover:bg-navy-dark shadow-sm transition-all">
+            Get Estimate
+          </a>
         </nav>
 
-        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2.5 rounded-xl text-navy hover:bg-ice">
-          <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-          <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-navy hover:bg-ice focus:outline-none">
+          <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
     </div>
 
+    <!-- Mobile Dropdown -->
     <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
-      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Services</a>
-      <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Our Work</a>
-      <a href="#estimate" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Estimate</a>
-      <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Reviews</a>
-      <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Q&amp;A</a>
-      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-slateDark hover:bg-ice">Contact</a>
+      <a href="#services" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Services</a>
+      <a href="#gallery" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Our Work</a>
+      <a href="#estimate" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Estimate</a>
+      <a href="#reviews" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Reviews</a>
+      <a href="#faq" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Q&amp;A</a>
+      <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slateDark hover:bg-ice hover:text-navy">Contact</a>
+      <a href="#estimate" class="mobile-link block text-center mt-2 px-4 py-3 rounded-xl text-base font-semibold bg-navy text-white hover:bg-navy-dark shadow-sm">
+        Get Instant Estimate
+      </a>
     </div>
   </header>
 
   <main id="top">
-    <section class="relative overflow-hidden bg-gradient-to-b from-ice via-ice/60 to-white pt-14 pb-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
-          <span class="px-4 py-1.5 rounded-full bg-white border border-sage/30 text-xs sm:text-sm font-semibold text-navy">Best of Columbia Falls Winner — 2025 &amp; 2026</span>
-          <span class="px-4 py-1.5 rounded-full bg-white border border-navy/20 text-xs sm:text-sm font-semibold text-navy">Best of Flathead Nominee</span>
+    <!-- 2. HERO SECTION -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-ice via-ice/60 to-white pt-14 pb-20 lg:pt-20 lg:pb-24">
+      <div class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 rounded-full bg-navy/5 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center">
+          <!-- Award Badges -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-sage/30 shadow-sm text-xs sm:text-sm font-semibold text-navy">
+              <svg class="w-4 h-4 text-sage" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              Best of Columbia Falls Winner — 2025 &amp; 2026
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-navy/20 shadow-sm text-xs sm:text-sm font-semibold text-navy">
+              Best of Flathead Nominee
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-navy tracking-tight leading-[1.12]">
+            Spotless Homes &amp; Spaces Across the Flathead Valley
+          </h1>
+
+          <p class="mt-6 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            We are a family-owned cleaning business with <strong class="text-navy font-semibold">10+ years of experience</strong> serving homes, cabins, rentals, and businesses all across the Flathead Valley. We bring our own eco-friendly supplies and always clean the way you prefer.
+          </p>
+
+          <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="#estimate" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-navy text-white font-semibold text-base hover:bg-navy-dark shadow-md hover:shadow-lg transition-all">
+              Get Instant Estimate
+              <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <button type="button" id="hero-whatsapp-btn" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-xl bg-emerald-600 text-white font-semibold text-base hover:bg-emerald-700 shadow-md hover:shadow-lg transition-all">
+              Message on WhatsApp
+            </button>
+          </div>
+
+          <p class="mt-5 text-sm text-slate-500">
+            Text or WhatsApp Only: <a href="sms:+14063094975" class="font-semibold text-sage-dark hover:text-navy underline decoration-sage/40 underline-offset-4">(406) 309-4975</a>
+          </p>
         </div>
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-navy leading-[1.12]">Spotless Homes &amp; Spaces Across the Flathead Valley</h1>
-        <p class="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto">Family-owned cleaning business with <strong class="text-navy">10+ years of experience</strong>. Eco-friendly supplies included.</p>
-        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="#estimate" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-navy text-white font-semibold hover:bg-navy-dark">Get Instant Estimate</a>
-          <button type="button" id="hero-whatsapp-btn" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700">Message on WhatsApp</button>
-        </div>
-        <p class="mt-5 text-sm text-slate-500">Text or WhatsApp Only: <a href="sms:+14063094975" class="font-semibold text-sage-dark underline">(406) 309-4975</a></p>
       </div>
     </section>
 
+    <!-- 3. SERVICES SECTION -->
     <section id="services" class="py-20 bg-white border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="max-w-2xl mx-auto text-center mb-14">
           <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">What We Do</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">Our Cleaning Services</h2>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Our Cleaning Services
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            We bring our own professional, eco-friendly supplies and equipment—and we’re always happy to adapt to your preferred products and checklist.
+          </p>
         </div>
+
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80">
+          <!-- Airbnb Turnover -->
+          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            </div>
             <h3 class="font-display font-bold text-xl text-navy mb-2">Airbnb Turnover</h3>
-            <p class="text-slate-600 text-sm">Hotel-standard turnovers across Whitefish, Columbia Falls &amp; West Glacier.</p>
-            <button type="button" onclick="selectServicePreset('airbnb')" class="mt-4 text-sm font-semibold text-sage-dark">Estimate &rarr;</button>
+            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+              Fast, reliable, hotel-standard turnovers for short-term rentals and cabins across Whitefish, Columbia Falls, and West Glacier. Includes staging and damage alerts.
+            </p>
+            <button type="button" onclick="selectServicePreset('airbnb')" class="mt-5 inline-flex items-center text-sm font-semibold text-sage-dark hover:text-navy transition-colors text-left">
+              Estimate Airbnb Turnover &rarr;
+            </button>
           </div>
-          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80">
+
+          <!-- Deep Cleaning -->
+          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-sage text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
             <h3 class="font-display font-bold text-xl text-navy mb-2">Deep Cleaning</h3>
-            <p class="text-slate-600 text-sm">Detailed top-to-bottom reset (+40%).</p>
-            <button type="button" onclick="selectServicePreset('deep')" class="mt-4 text-sm font-semibold text-sage-dark">Estimate &rarr;</button>
+            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+              Thorough top-to-bottom scrubbing targeting baseboards, doors, frames, heavy kitchen/bath buildup, vents, and detailed corners for a total home reset.
+            </p>
+            <button type="button" onclick="selectServicePreset('deep')" class="mt-5 inline-flex items-center text-sm font-semibold text-sage-dark hover:text-navy transition-colors text-left">
+              Estimate Deep Clean &rarr;
+            </button>
           </div>
-          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80">
-            <h3 class="font-display font-bold text-xl text-navy mb-2">Residential &amp; Standard</h3>
-            <p class="text-slate-600 text-sm">Routine weekly, bi-weekly, monthly, or one-time care.</p>
-            <button type="button" onclick="selectServicePreset('standard')" class="mt-4 text-sm font-semibold text-sage-dark">Estimate &rarr;</button>
+
+          <!-- Residential & Standard -->
+          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-navy mb-2">Residential &amp; Standard Cleaning</h3>
+            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+              Consistent weekly, bi-weekly, monthly, or one-time maintenance to keep your bedrooms, bathrooms, kitchens, and floors fresh and spotless.
+            </p>
+            <button type="button" onclick="selectServicePreset('standard')" class="mt-5 inline-flex items-center text-sm font-semibold text-sage-dark hover:text-navy transition-colors text-left">
+              Estimate Standard Clean &rarr;
+            </button>
           </div>
-          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80">
+
+          <!-- Commercial Cleaning -->
+          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-sage text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            </div>
             <h3 class="font-display font-bold text-xl text-navy mb-2">Commercial Cleaning</h3>
-            <p class="text-slate-600 text-sm">Offices, retail &amp; lodges — custom quote.</p>
-            <button type="button" onclick="selectServicePreset('commercial')" class="mt-4 text-sm font-semibold text-sage-dark">Estimate &rarr;</button>
+            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+              Dependable cleaning for offices, retail shops, lodges, and workspaces across the Flathead Valley. Flexible scheduling tailored to your business hours.
+            </p>
+            <button type="button" onclick="selectServicePreset('commercial')" class="mt-5 inline-flex items-center text-sm font-semibold text-sage-dark hover:text-navy transition-colors text-left">
+              Request Commercial Quote &rarr;
+            </button>
           </div>
-          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 md:col-span-2">
-            <h3 class="font-display font-bold text-xl text-navy mb-2">Move-In / Move-Out</h3>
-            <p class="text-slate-600 text-sm">Full empty-home reset (+50%).</p>
-            <button type="button" onclick="selectServicePreset('move')" class="mt-4 text-sm font-semibold text-sage-dark">Estimate &rarr;</button>
+
+          <!-- Move-In / Move-Out -->
+          <div class="bg-ice/40 rounded-3xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow flex flex-col md:col-span-2 lg:col-span-2">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-xl text-navy mb-2">Move-In / Move-Out Cleaning</h3>
+            <p class="text-slate-600 text-sm leading-relaxed flex-grow">
+              Moving in or preparing a rental for the next tenant? We deliver an intensive empty-home reset covering appliances, cabinets, baseboards, baths, and floors so the property is truly move-in ready.
+            </p>
+            <button type="button" onclick="selectServicePreset('move')" class="mt-5 inline-flex items-center text-sm font-semibold text-sage-dark hover:text-navy transition-colors text-left">
+              Estimate Move-In / Move-Out &rarr;
+            </button>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 4. OUR WORK / PHOTO GALLERY -->
     <section id="gallery" class="py-20 bg-ice/30 border-t border-slate-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-12">
           <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">Our Work</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">Real Homes, Spotless Results</h2>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Real Homes, Spotless Results
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Eco-friendly residential, deep cleans, and Airbnb turnovers across the Flathead Valley.
+          </p>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div class="overflow-hidden rounded-3xl bg-white border border-slate-200/70">
-            <img src="images/kitchen.jpg" alt="Kitchen deep clean" class="w-full h-64 object-cover" />
-            <div class="p-5"><h3 class="font-display font-bold text-navy">Kitchen Deep Clean</h3></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Kitchen Deep Clean -->
+          <div class="group overflow-hidden rounded-3xl shadow-sm border border-slate-200/70 bg-white">
+            <img
+              src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/800x600/EEF3F6/2B3B5C?text=Kitchen+Deep+Clean'"
+              alt="Spotless kitchen deep clean in Columbia Falls"
+              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-navy text-base">Kitchen Deep Clean</h3>
+              <p class="text-sm text-slate-500 mt-1">Counters, appliances &amp; spotless shine.</p>
+            </div>
           </div>
-          <div class="overflow-hidden rounded-3xl bg-white border border-slate-200/70">
-            <img src="images/bathroom.jpg" alt="Bathroom reset" class="w-full h-64 object-cover" />
-            <div class="p-5"><h3 class="font-display font-bold text-navy">Bathroom Reset</h3></div>
+
+          <!-- Bathroom Reset -->
+          <div class="group overflow-hidden rounded-3xl shadow-sm border border-slate-200/70 bg-white">
+            <img
+              src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/800x600/EEF3F6/2B3B5C?text=Bathroom+Reset'"
+              alt="Sparkling bathroom detail cleaning"
+              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-navy text-base">Bathroom Reset</h3>
+              <p class="text-sm text-slate-500 mt-1">Sanitized, streak-free glass &amp; fixtures.</p>
+            </div>
           </div>
-          <div class="overflow-hidden rounded-3xl bg-white border border-slate-200/70">
-            <img src="images/airbnb.jpg" alt="Airbnb turnover" class="w-full h-64 object-cover" />
-            <div class="p-5"><h3 class="font-display font-bold text-navy">Airbnb Turnovers</h3></div>
+
+          <!-- Airbnb & VRBO Turnovers -->
+          <div class="group overflow-hidden rounded-3xl shadow-sm border border-slate-200/70 bg-white sm:col-span-2 lg:col-span-1">
+            <img
+              src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/800x600/EEF3F6/2B3B5C?text=Airbnb+Turnover'"
+              alt="Guest-ready Airbnb vacation rental turnover"
+              class="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="p-5">
+              <h3 class="font-display font-bold text-navy text-base">Airbnb &amp; VRBO Turnovers</h3>
+              <p class="text-sm text-slate-500 mt-1">5-star ready for your next guests.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 5. ALL-ON-ONE-PAGE ESTIMATE & BOOKING FORM -->
     <section id="estimate" class="py-20 bg-ice/50 border-y border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="max-w-2xl mx-auto text-center mb-12">
           <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">Instant Estimate</span>
-          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">Build Your Cleaning Estimate</h2>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Build Your Cleaning Estimate
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Fill out everything on one page to see your live estimate and send your request instantly.
+          </p>
         </div>
 
         <form id="booking-form" action="https://formspree.io/f/mqpbwgna" method="POST" novalidate class="grid lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-8">
-            <div class="grid sm:grid-cols-2 gap-5">
+          <!-- LEFT: Single-Page Form Card -->
+          <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-10">
+
+            <!-- SECTION 1: Service & Size -->
+            <div class="space-y-6">
+              <div class="border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-xl text-navy">1. Service &amp; Property Size</h3>
+                <p class="text-sm text-slate-500 mt-1">Select your location, cleaning type, and exact number of bedrooms and bathrooms.</p>
+              </div>
+
+              <!-- Location -->
               <div>
-                <label for="city" class="block text-sm font-semibold mb-1.5">City / Location *</label>
-                <select id="city" name="city" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm">
-                  <option value="">-- Select city --</option>
+                <label for="city" class="block text-sm font-semibold text-slateDark mb-1.5">
+                  City / Location <span class="text-red-500">*</span>
+                </label>
+                <select id="city" name="city" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm text-slateDark focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition">
+                  <option value="">-- Select your city --</option>
                   <option value="Columbia Falls">Columbia Falls</option>
                   <option value="Whitefish">Whitefish</option>
                   <option value="Kalispell">Kalispell</option>
@@ -185,184 +385,703 @@
                   <option value="Polson">Polson</option>
                   <option value="Evergreen">Evergreen</option>
                   <option value="West Glacier">West Glacier</option>
+                  <option value="Lakeside">Lakeside</option>
+                  <option value="Somers">Somers</option>
                   <option value="Other">Other</option>
                 </select>
-                <p id="error-city" class="hidden text-xs text-red-600 mt-1">Select city.</p>
+                <p id="error-city" class="hidden text-xs text-red-600 mt-1">Please select your city/location.</p>
               </div>
+
               <div id="other-city-wrapper" class="hidden">
-                <label for="otherCity" class="block text-sm font-semibold mb-1.5">Specify City *</label>
-                <input type="text" id="otherCity" name="otherCity" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm" />
-                <p id="error-otherCity" class="hidden text-xs text-red-600 mt-1">Enter city.</p>
+                <label for="otherCity" class="block text-sm font-semibold text-slateDark mb-1.5">
+                  Specify Your City / Area <span class="text-red-500">*</span>
+                </label>
+                <input type="text" id="otherCity" name="otherCity" placeholder="e.g., Hungry Horse, Martin City, Marion..." class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition" />
+                <p id="error-otherCity" class="hidden text-xs text-red-600 mt-1">Please enter your city or area.</p>
               </div>
-            </div>
 
-            <div class="grid sm:grid-cols-3 gap-3">
-              <label class="cursor-pointer"><input type="radio" name="serviceType" value="standard" class="sr-only service-radio" checked /><div class="service-card-label rounded-2xl border-2 border-slate-200 p-4"><div class="font-bold text-sm text-navy">Standard</div></div></label>
-              <label class="cursor-pointer"><input type="radio" name="serviceType" value="deep" class="sr-only service-radio" /><div class="service-card-label rounded-2xl border-2 border-slate-200 p-4"><div class="font-bold text-sm text-navy">Deep Clean (+40%)</div></div></label>
-              <label class="cursor-pointer"><input type="radio" name="serviceType" value="move" class="sr-only service-radio" /><div class="service-card-label rounded-2xl border-2 border-slate-200 p-4"><div class="font-bold text-sm text-navy">Move-In/Out (+50%)</div></div></label>
-              <label class="cursor-pointer"><input type="radio" name="serviceType" value="airbnb" class="sr-only service-radio" /><div class="service-card-label rounded-2xl border-2 border-slate-200 p-4"><div class="font-bold text-sm text-navy">Airbnb Turnover</div></div></label>
-              <label class="cursor-pointer sm:col-span-2"><input type="radio" name="serviceType" value="commercial" class="sr-only service-radio" /><div class="service-card-label rounded-2xl border-2 border-slate-200 p-4"><div class="font-bold text-sm text-navy">Commercial (Custom Quote)</div></div></label>
-            </div>
-
-            <div class="grid sm:grid-cols-2 gap-5">
-              <div class="flex items-center justify-between rounded-2xl border border-slate-300 p-2 bg-slate-50">
-                <button type="button" id="bed-minus" class="w-12 h-12 rounded-xl bg-white border font-bold text-xl">−</button>
-                <div class="text-center"><span id="bed-display" class="font-extrabold text-2xl text-navy">3</span><span class="block text-xs text-slate-500">Bedrooms</span></div>
-                <button type="button" id="bed-plus" class="w-12 h-12 rounded-xl bg-white border font-bold text-xl">+</button>
-                <input type="hidden" id="bedrooms" name="bedrooms" value="3" />
-              </div>
-              <div class="flex items-center justify-between rounded-2xl border border-slate-300 p-2 bg-slate-50">
-                <button type="button" id="bath-minus" class="w-12 h-12 rounded-xl bg-white border font-bold text-xl">−</button>
-                <div class="text-center"><span id="bath-display" class="font-extrabold text-2xl text-navy">2</span><span class="block text-xs text-slate-500">Bathrooms</span></div>
-                <button type="button" id="bath-plus" class="w-12 h-12 rounded-xl bg-white border font-bold text-xl">+</button>
-                <input type="hidden" id="bathrooms" name="bathrooms" value="2" />
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <label class="cursor-pointer"><input type="radio" name="frequency" value="One-Time" class="sr-only freq-radio" checked /><span class="freq-pill-label block px-4 py-2.5 rounded-xl border-2 text-sm font-bold">One-Time</span></label>
-              <label class="cursor-pointer"><input type="radio" name="frequency" value="Weekly" class="sr-only freq-radio" /><span class="freq-pill-label block px-4 py-2.5 rounded-xl border-2 text-sm font-bold">Weekly</span></label>
-              <label class="cursor-pointer"><input type="radio" name="frequency" value="Bi-Weekly" class="sr-only freq-radio" /><span class="freq-pill-label block px-4 py-2.5 rounded-xl border-2 text-sm font-bold">Bi-Weekly</span></label>
-              <label class="cursor-pointer"><input type="radio" name="frequency" value="Monthly" class="sr-only freq-radio" /><span class="freq-pill-label block px-4 py-2.5 rounded-xl border-2 text-sm font-bold">Monthly</span></label>
-            </div>
-
-            <div class="p-4 rounded-2xl bg-ice/40 border border-slate-200/80 grid sm:grid-cols-2 gap-4">
+              <!-- Cleaning Type Cards -->
               <div>
-                <label for="preferred-date" class="block text-sm font-semibold mb-1">Preferred Day (not guaranteed)</label>
-                <input type="date" id="preferred-date" name="preferred_date" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm" />
+                <label class="block text-sm font-semibold text-slateDark mb-3">
+                  Cleaning Type <span class="text-red-500">*</span>
+                </label>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="serviceType" value="standard" class="sr-only service-radio" checked />
+                    <div class="service-card-label h-full rounded-2xl border-2 border-slate-200 p-4 hover:border-navy/50 transition">
+                      <div class="font-display font-bold text-sm text-navy">Standard</div>
+                      <div class="text-xs text-slate-500 mt-1">Routine upkeep</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="serviceType" value="deep" class="sr-only service-radio" />
+                    <div class="service-card-label h-full rounded-2xl border-2 border-slate-200 p-4 hover:border-navy/50 transition">
+                      <div class="font-display font-bold text-sm text-navy">Deep Clean</div>
+                      <div class="text-xs text-slate-500 mt-1">Detailed scrub (+40%)</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="serviceType" value="move" class="sr-only service-radio" />
+                    <div class="service-card-label h-full rounded-2xl border-2 border-slate-200 p-4 hover:border-navy/50 transition">
+                      <div class="font-display font-bold text-sm text-navy">Move-In / Out</div>
+                      <div class="text-xs text-slate-500 mt-1">Full empty reset (+50%)</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer">
+                    <input type="radio" name="serviceType" value="airbnb" class="sr-only service-radio" />
+                    <div class="service-card-label h-full rounded-2xl border-2 border-slate-200 p-4 hover:border-navy/50 transition">
+                      <div class="font-display font-bold text-sm text-navy">Airbnb Turnover</div>
+                      <div class="text-xs text-slate-500 mt-1">Short-term rental</div>
+                    </div>
+                  </label>
+
+                  <label class="cursor-pointer sm:col-span-2 lg:col-span-2">
+                    <input type="radio" name="serviceType" value="commercial" class="sr-only service-radio" />
+                    <div class="service-card-label h-full rounded-2xl border-2 border-slate-200 p-4 hover:border-navy/50 transition">
+                      <div class="font-display font-bold text-sm text-navy">Commercial</div>
+                      <div class="text-xs text-slate-500 mt-1">Custom quote for offices, retail &amp; workspaces</div>
+                    </div>
+                  </label>
+                </div>
               </div>
+
+              <!-- Bedrooms (1-6+) & Bathrooms (1-5+) -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Bedrooms <span class="text-red-500">*</span>
+                  </label>
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-300 p-2 bg-slate-50">
+                    <button type="button" id="bed-minus" class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-navy font-bold text-xl hover:bg-ice active:scale-95 transition shadow-sm" aria-label="Decrease bedrooms">−</button>
+                    <div class="text-center">
+                      <span id="bed-display" class="font-display font-extrabold text-2xl text-navy">3</span>
+                      <span class="block text-[11px] font-medium text-slate-500">Bedrooms (1–6+)</span>
+                    </div>
+                    <button type="button" id="bed-plus" class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-navy font-bold text-xl hover:bg-ice active:scale-95 transition shadow-sm" aria-label="Increase bedrooms">+</button>
+                  </div>
+                  <input type="hidden" id="bedrooms" name="bedrooms" value="3" />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Bathrooms <span class="text-red-500">*</span>
+                  </label>
+                  <div class="flex items-center justify-between rounded-2xl border border-slate-300 p-2 bg-slate-50">
+                    <button type="button" id="bath-minus" class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-navy font-bold text-xl hover:bg-ice active:scale-95 transition shadow-sm" aria-label="Decrease bathrooms">−</button>
+                    <div class="text-center">
+                      <span id="bath-display" class="font-display font-extrabold text-2xl text-navy">2</span>
+                      <span class="block text-[11px] font-medium text-slate-500">Bathrooms (1–5+)</span>
+                    </div>
+                    <button type="button" id="bath-plus" class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-navy font-bold text-xl hover:bg-ice active:scale-95 transition shadow-sm" aria-label="Increase bathrooms">+</button>
+                  </div>
+                  <input type="hidden" id="bathrooms" name="bathrooms" value="2" />
+                </div>
+              </div>
+            </div>
+
+            <!-- SECTION 2: Schedule, Pets & Add-Ons -->
+            <div class="space-y-6">
+              <div class="border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-xl text-navy">2. Schedule, Pets &amp; Add-Ons</h3>
+                <p class="text-sm text-slate-500 mt-1">Choose service frequency, let us know about pets, and pick any optional add-ons.</p>
+              </div>
+
+              <!-- Frequency -->
               <div>
-                <label for="preferred-time" class="block text-sm font-semibold mb-1">Preferred Time Window</label>
-                <select id="preferred-time" name="preferred_time" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm">
-                  <option value="Flexible / Anytime">Flexible / Anytime</option>
-                  <option value="Morning (8:00 AM – 12:00 PM)">Morning (8:00 AM – 12:00 PM)</option>
-                  <option value="Afternoon (12:00 PM – 4:00 PM)">Afternoon (12:00 PM – 4:00 PM)</option>
-                </select>
+                <label class="block text-sm font-semibold text-slateDark mb-3">
+                  Frequency <span class="text-red-500">*</span>
+                </label>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="frequency" value="One-Time" class="sr-only freq-radio" checked />
+                    <span class="freq-pill-label block text-center px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">One-Time</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="frequency" value="Weekly" class="sr-only freq-radio" />
+                    <span class="freq-pill-label block text-center px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">Weekly</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="frequency" value="Bi-Weekly" class="sr-only freq-radio" />
+                    <span class="freq-pill-label block text-center px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">Bi-Weekly</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="frequency" value="Monthly" class="sr-only freq-radio" />
+                    <span class="freq-pill-label block text-center px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">Monthly</span>
+                  </label>
+                  <label class="cursor-pointer sm:col-span-2 lg:col-span-2">
+                    <input type="radio" name="frequency" value="Airbnb Turnover" class="sr-only freq-radio" />
+                    <span class="freq-pill-label block text-center px-4 py-3.5 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">Airbnb Turnover</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Preferred Date & Time (Not Guaranteed) -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-ice/40 border border-slate-200/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h4 class="font-display font-bold text-navy text-base">
+                    Preferred Date &amp; Time <span class="text-slate-400 font-normal text-xs">(Optional)</span>
+                  </h4>
+                  <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                    Request only — not guaranteed
+                  </span>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="preferred-date" class="block text-sm font-semibold text-slateDark mb-1">
+                      Preferred Day
+                    </label>
+                    <input type="date" id="preferred-date" name="preferred_date" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slateDark focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition" />
+                  </div>
+                  <div>
+                    <label for="preferred-time" class="block text-sm font-semibold text-slateDark mb-1">
+                      Preferred Time Window
+                    </label>
+                    <select id="preferred-time" name="preferred_time" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slateDark focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition">
+                      <option value="Flexible / Anytime">Flexible / Anytime</option>
+                      <option value="Morning (8:00 AM – 12:00 PM)">Morning (8:00 AM – 12:00 PM)</option>
+                      <option value="Afternoon (12:00 PM – 4:00 PM)">Afternoon (12:00 PM – 4:00 PM)</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="mt-2.5 text-xs text-slate-500">
+                  Selected day and time are a preference only and are <strong>not guaranteed</strong> until we confirm availability via text, WhatsApp, or email.
+                </p>
+              </div>
+
+              <!-- Pets -->
+              <div>
+                <label class="block text-sm font-semibold text-slateDark mb-2.5">
+                  Are there pets in the home? <span class="text-red-500">*</span>
+                </label>
+                <div class="flex gap-3">
+                  <label class="cursor-pointer flex-1 sm:flex-none">
+                    <input type="radio" name="pets" value="No" class="sr-only pet-radio" checked />
+                    <span class="pet-pill-label block text-center px-7 py-3 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">No Pets</span>
+                  </label>
+                  <label class="cursor-pointer flex-1 sm:flex-none">
+                    <input type="radio" name="pets" value="Yes" class="sr-only pet-radio" />
+                    <span class="pet-pill-label block text-center px-7 py-3 rounded-xl border-2 border-slate-200 text-sm font-bold text-slate-700 hover:border-navy transition">Yes (+$25)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Optional Add-ons -->
+              <div>
+                <label class="block text-sm font-semibold text-slateDark mb-3">
+                  Optional Appliance Add-Ons
+                </label>
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <label class="flex items-center justify-between gap-2 rounded-2xl border-2 border-slate-200 p-4 cursor-pointer hover:border-navy/40 hover:bg-ice/40 transition">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-slateDark">
+                      <input type="checkbox" name="addons" value="fridge" data-price="45" data-label="Inside Fridge" class="w-5 h-5 rounded text-navy focus:ring-navy" />
+                      Inside Fridge
+                    </span>
+                    <span class="text-xs font-bold text-sage-dark bg-ice px-2 py-1 rounded-full">+$45</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-2 rounded-2xl border-2 border-slate-200 p-4 cursor-pointer hover:border-navy/40 hover:bg-ice/40 transition">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-slateDark">
+                      <input type="checkbox" name="addons" value="microwave" data-price="25" data-label="Inside Microwave" class="w-5 h-5 rounded text-navy focus:ring-navy" />
+                      Microwave
+                    </span>
+                    <span class="text-xs font-bold text-sage-dark bg-ice px-2 py-1 rounded-full">+$25</span>
+                  </label>
+
+                  <label class="flex items-center justify-between gap-2 rounded-2xl border-2 border-slate-200 p-4 cursor-pointer hover:border-navy/40 hover:bg-ice/40 transition">
+                    <span class="flex items-center gap-2.5 text-sm font-semibold text-slateDark">
+                      <input type="checkbox" name="addons" value="oven" data-price="45" data-label="Inside Oven" class="w-5 h-5 rounded text-navy focus:ring-navy" />
+                      Inside Oven
+                    </span>
+                    <span class="text-xs font-bold text-sage-dark bg-ice px-2 py-1 rounded-full">+$45</span>
+                  </label>
+                </div>
               </div>
             </div>
 
-            <div class="flex gap-3">
-              <label class="cursor-pointer"><input type="radio" name="pets" value="No" class="sr-only pet-radio" checked /><span class="pet-pill-label block px-6 py-2.5 rounded-xl border-2 text-sm font-bold">No Pets</span></label>
-              <label class="cursor-pointer"><input type="radio" name="pets" value="Yes" class="sr-only pet-radio" /><span class="pet-pill-label block px-6 py-2.5 rounded-xl border-2 text-sm font-bold">Yes (+$25)</span></label>
-            </div>
+            <!-- SECTION 3: Your Details -->
+            <div class="space-y-6">
+              <div class="border-b border-slate-100 pb-3">
+                <h3 class="font-display font-bold text-xl text-navy">3. Your Details</h3>
+                <p class="text-sm text-slate-500 mt-1">Fill out your contact info to review and send your estimate summary.</p>
+              </div>
 
-            <div class="grid sm:grid-cols-3 gap-3">
-              <label class="flex items-center justify-between rounded-2xl border-2 border-slate-200 p-3.5"><span class="text-sm font-semibold"><input type="checkbox" name="addons" value="fridge" data-price="45" data-label="Inside Fridge" class="mr-2" />Fridge</span><span class="text-xs font-bold">+$45</span></label>
-              <label class="flex items-center justify-between rounded-2xl border-2 border-slate-200 p-3.5"><span class="text-sm font-semibold"><input type="checkbox" name="addons" value="microwave" data-price="25" data-label="Inside Microwave" class="mr-2" />Microwave</span><span class="text-xs font-bold">+$25</span></label>
-              <label class="flex items-center justify-between rounded-2xl border-2 border-slate-200 p-3.5"><span class="text-sm font-semibold"><input type="checkbox" name="addons" value="oven" data-price="45" data-label="Inside Oven" class="mr-2" />Oven</span><span class="text-xs font-bold">+$45</span></label>
-            </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="fullName" class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Full Name <span class="text-red-500">*</span>
+                  </label>
+                  <input type="text" id="fullName" name="fullName" required placeholder="Jane Doe" class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition" />
+                  <p id="error-fullName" class="hidden text-xs text-red-600 mt-1">Please enter your full name.</p>
+                </div>
 
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div><input type="text" id="fullName" name="fullName" required placeholder="Full Name *" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm" /><p id="error-fullName" class="hidden text-xs text-red-600 mt-1">Required.</p></div>
-              <div><input type="tel" id="phone" name="phone" required placeholder="Phone *" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm" /><p id="error-phone" class="hidden text-xs text-red-600 mt-1">Required.</p></div>
-              <div><input type="email" id="email" name="email" placeholder="Email (Optional)" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm" /></div>
-              <div><select id="referral" name="referral" required class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm"><option value="">How did you hear about us? *</option><option value="Google">Google</option><option value="Facebook">Facebook</option><option value="Instagram">Instagram</option><option value="Thumbtack">Thumbtack</option><option value="Other">Other</option></select><p id="error-referral" class="hidden text-xs text-red-600 mt-1">Required.</p></div>
-              <div class="sm:col-span-2"><textarea id="notes" name="notes" rows="3" placeholder="Additional Notes" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm"></textarea></div>
-            </div>
+                <div>
+                  <label for="phone" class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Phone Number <span class="text-red-500">*</span>
+                  </label>
+                  <input type="tel" id="phone" name="phone" required placeholder="(406) 555-0123" class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition" />
+                  <p id="error-phone" class="hidden text-xs text-red-600 mt-1">Please enter a valid phone number.</p>
+                </div>
 
-            <button type="submit" class="w-full sm:w-auto px-9 py-4 rounded-xl bg-sage hover:bg-sage-dark text-white font-bold">Confirm &amp; View Estimate</button>
+                <div>
+                  <label for="email" class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Email <span class="text-slate-400 font-normal">(Optional)</span>
+                  </label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" class="w-full rounded-xl border border-slate-300 px-4 py-3.5 text-sm focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition" />
+                </div>
+
+                <div>
+                  <label for="referral" class="block text-sm font-semibold text-slateDark mb-1.5">
+                    How did you hear about us? <span class="text-red-500">*</span>
+                  </label>
+                  <select id="referral" name="referral" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3.5 text-sm text-slateDark focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition">
+                    <option value="">-- Select an option --</option>
+                    <option value="Google">Google</option>
+                    <option value="Facebook">Facebook</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Friend/Referral">Friend / Referral</option>
+                    <option value="Thumbtack">Thumbtack</option>
+                    <option value="Local Sign">Local Sign</option>
+                    <option value="Other">Other</option>
+                  </select>
+                  <p id="error-referral" class="hidden text-xs text-red-600 mt-1">Please let us know how you heard about us.</p>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="notes" class="block text-sm font-semibold text-slateDark mb-1.5">
+                    Additional Notes <span class="text-slate-400 font-normal">(Optional)</span>
+                  </label>
+                  <textarea id="notes" name="notes" rows="3" placeholder="Product preferences, lockbox details, areas needing extra focus..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none transition"></textarea>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-slate-100 flex justify-end">
+                <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-9 py-4 rounded-xl bg-sage hover:bg-sage-dark text-white font-display font-bold text-base shadow-md transition">
+                  Confirm &amp; View Estimate
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div class="lg:col-span-4 lg:sticky lg:top-28 rounded-3xl bg-navy text-white p-6 shadow-xl">
-            <div class="text-center pb-5 border-b border-white/15">
-              <p id="estimate-subtitle" class="text-xs uppercase text-ice/75">Estimated Total</p>
-              <div id="estimate-price" class="font-extrabold text-5xl">$315</div>
-              <p id="estimate-note" class="text-xs text-ice/75 mt-2">Base $130 + $35/bed + $40/bath.</p>
+          <!-- RIGHT: Live Estimate Summary Card -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="rounded-3xl bg-navy text-white p-6 sm:p-7 shadow-xl border border-navy-light/30">
+              <div class="flex items-center justify-between pb-4 border-b border-white/15">
+                <h3 class="font-display font-bold text-lg">Live Estimate</h3>
+                <span class="px-2.5 py-1 rounded-full bg-sage text-[11px] font-bold uppercase tracking-wider">Instant</span>
+              </div>
+
+              <div class="py-6 text-center border-b border-white/15">
+                <p id="estimate-subtitle" class="text-xs uppercase tracking-wider text-ice/75 font-semibold mb-1">Estimated Total</p>
+                <div id="estimate-price" class="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-white">
+                  $315
+                </div>
+                <p id="estimate-note" class="text-[11px] text-ice/75 mt-2">
+                  Base $130 + $35/bed + $40/bath. Final quote confirmed after review.
+                </p>
+              </div>
+
+              <ul class="py-5 space-y-3 text-sm text-ice/90">
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Location:</span>
+                  <span id="sum-location" class="font-semibold text-white text-right">Not selected</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Size:</span>
+                  <span id="sum-size" class="font-semibold text-white text-right">3 Bed / 2 Bath</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Service:</span>
+                  <span id="sum-service" class="font-semibold text-white text-right">Standard</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Frequency:</span>
+                  <span id="sum-frequency" class="font-semibold text-white text-right">One-Time</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Pref. Date:</span>
+                  <span id="sum-date" class="font-semibold text-white text-right">Flexible</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Pets:</span>
+                  <span id="sum-pets" class="font-semibold text-white text-right">No</span>
+                </li>
+                <li class="flex justify-between gap-2">
+                  <span class="text-ice/70">Add-ons:</span>
+                  <span id="sum-addons" class="font-semibold text-white text-right">None</span>
+                </li>
+              </ul>
+
+              <p class="text-[11px] text-center text-ice/70 pt-2 border-t border-white/10">
+                No payment required today. Text or WhatsApp only: (406) 309-4975.
+              </p>
             </div>
-            <ul class="py-5 space-y-2.5 text-sm">
-              <li class="flex justify-between"><span>Location:</span><span id="sum-location">Not selected</span></li>
-              <li class="flex justify-between"><span>Size:</span><span id="sum-size">3 Bed / 2 Bath</span></li>
-              <li class="flex justify-between"><span>Service:</span><span id="sum-service">Standard</span></li>
-              <li class="flex justify-between"><span>Frequency:</span><span id="sum-frequency">One-Time</span></li>
-              <li class="flex justify-between"><span>Pref. Date:</span><span id="sum-date">Flexible</span></li>
-              <li class="flex justify-between"><span>Pets:</span><span id="sum-pets">No</span></li>
-              <li class="flex justify-between"><span>Add-ons:</span><span id="sum-addons">None</span></li>
-            </ul>
           </div>
         </form>
       </div>
     </section>
 
-    <section id="reviews" class="py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <article class="bg-ice/50 rounded-2xl p-6 border"><div class="text-amber-400 mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="text-sm">“Fast response, spotless move-out clean.”</p><div class="mt-3 text-xs font-bold text-navy">Verified Client</div></article>
-        <article class="bg-ice/50 rounded-2xl p-6 border"><div class="text-amber-400 mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="text-sm">“Exact estimate, arrived on time.”</p><div class="mt-3 text-xs font-bold text-navy">Columbia Falls, MT</div></article>
-        <article class="bg-ice/50 rounded-2xl p-6 border"><div class="text-amber-400 mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="text-sm">“Rental cabin shone like new.”</p><div class="mt-3 text-xs font-bold text-navy">Whitefish / West Glacier</div></article>
-        <article class="bg-ice/50 rounded-2xl p-6 border"><div class="text-amber-400 mb-2">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="text-sm">“Signed up for monthly cleanings.”</p><div class="mt-3 text-xs font-bold text-navy">Kalispell, MT</div></article>
+    <!-- 6. VERIFIED 5-STAR REVIEWS (ANONYMOUS) -->
+    <section id="reviews" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">5-Star Reviews</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Trusted by Flathead Valley Clients
+          </h2>
+          <p class="mt-3 text-slate-600 text-base">
+            Real feedback from verified local clients (kept anonymous for privacy).
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="bg-ice/50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                “Fantastic job cleaning an apartment left in disarray by a tenant. Fast response and available next day. I was so impressed with their quality and hard work. Highly recommend!”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200/80">
+              <div class="font-display font-bold text-sm text-navy">Verified Move-Out Client</div>
+              <div class="text-xs text-slate-500 mt-1">Flathead Valley, MT</div>
+            </div>
+          </article>
+
+          <article class="bg-ice/50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                “Excellent job deep cleaning the house. Very responsive over chat. Provided an estimate right away and that was what we paid. The team arrived right on time!”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200/80">
+              <div class="font-display font-bold text-sm text-navy">Verified Deep Clean Client</div>
+              <div class="text-xs text-slate-500 mt-1">Columbia Falls, MT</div>
+            </div>
+          </article>
+
+          <article class="bg-ice/50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                “They arrived a few minutes early and cleaned my very dirty rental cabin until it was shining better than when it was new. I will use them again for every turnover!”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200/80">
+              <div class="font-display font-bold text-sm text-navy">Verified Airbnb Host</div>
+              <div class="text-xs text-slate-500 mt-1">Whitefish / West Glacier</div>
+            </div>
+          </article>
+
+          <article class="bg-ice/50 rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="text-amber-400 text-sm mb-3" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                “My experience was excellent. Arrived with all the tools and skills to get right to work. Very pleasant to work with and did a wonderful job. Signed up for monthly cleanings!”
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200/80">
+              <div class="font-display font-bold text-sm text-navy">Verified Recurring Client</div>
+              <div class="text-xs text-slate-500 mt-1">Kalispell, MT</div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="py-16 bg-ice/40">
-      <div class="max-w-4xl mx-auto px-4 rounded-3xl bg-navy text-white p-8 text-center">
-        <h2 class="font-extrabold text-2xl mb-3">Stay Connected With Shiny Solutions MT</h2>
-        <form id="newsletter-form" action="https://formspree.io/f/mbgyqprj" method="POST" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-          <input type="email" id="newsletter-email" name="email" required placeholder="Enter your email" class="flex-1 rounded-xl px-4 py-3 text-slateDark bg-white" />
-          <button type="submit" class="px-7 py-3 rounded-xl bg-sage text-white font-bold">Subscribe</button>
-        </form>
-        <p id="newsletter-success" class="hidden mt-3 text-sm text-emerald-300 font-semibold">Thank you for subscribing!</p>
+    <!-- 7. NEWSLETTER SIGNUP -->
+    <section class="py-16 bg-ice/40 border-t border-slate-200/60">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-gradient-to-br from-navy to-navy-dark text-white p-8 sm:p-10 shadow-xl text-center">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-ice text-xs font-semibold uppercase tracking-wider mb-3">
+            Newsletter
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl mb-3">
+            Stay Connected With Shiny Solutions MT
+          </h2>
+          <p class="text-ice/85 text-sm sm:text-base mb-6 max-w-xl mx-auto">
+            Subscribe for seasonal home-care checklists, availability updates, and Flathead Valley cleaning tips.
+          </p>
+          <form id="newsletter-form" action="https://formspree.io/f/mbgyqprj" method="POST" class="flex flex-col sm:flex-row gap-3 justify-center max-w-lg mx-auto">
+            <input type="email" id="newsletter-email" name="email" required placeholder="Enter your email address" class="flex-1 rounded-xl px-4 py-3.5 text-sm text-slateDark bg-white focus:ring-2 focus:ring-sage outline-none" />
+            <button type="submit" class="px-7 py-3.5 rounded-xl bg-sage hover:bg-sage-light text-white font-display font-bold text-sm shadow-md transition whitespace-nowrap">
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletter-success" class="hidden mt-4 text-sm font-semibold text-emerald-300">
+            Thank you for subscribing! You’re on the list.
+          </p>
+        </div>
       </div>
     </section>
 
-    <section id="faq" class="py-16 bg-white">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
-        <div class="accordion-item active bg-ice/40 rounded-2xl border p-5"><button type="button" class="accordion-trigger w-full text-left font-bold text-navy">Do you bring your own cleaning supplies?</button><div class="accordion-content"><p class="pt-3 text-sm text-slate-600">Yes, eco-friendly supplies and equipment are included.</p></div></div>
-        <div class="accordion-item bg-ice/40 rounded-2xl border p-5"><button type="button" class="accordion-trigger w-full text-left font-bold text-navy">Are you pet-friendly?</button><div class="accordion-content"><p class="pt-3 text-sm text-slate-600">Yes (+$25).</p></div></div>
+    <!-- 8. Q&A ACCORDION -->
+    <section id="faq" class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+          <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">Q&amp;A</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="accordion-item active bg-ice/40 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base sm:text-lg">Do you bring your own cleaning supplies?</span>
+              <svg class="accordion-icon w-5 h-5 text-sage flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Yes! We bring all of our own eco-friendly, professional cleaning supplies and equipment. If you have preferred products you would like us to use on specific surfaces, just let us know—we work the way you prefer.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-ice/40 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base sm:text-lg">Are you pet-friendly?</span>
+              <svg class="accordion-icon w-5 h-5 text-sage flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Yes, we love working in pet-friendly homes! Please select “Yes” under Pets in the estimate form (+$25 to cover extra fur/dander detail) and share any helpful notes about your pets.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-ice/40 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base sm:text-lg">How do I book my cleaning?</span>
+              <svg class="accordion-icon w-5 h-5 text-sage flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Complete our estimate form above and send us the summary via <strong>Text (SMS)</strong> or <strong>WhatsApp</strong> at (406) 309-4975. We’ll confirm your exact quote and preferred date right away.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-ice/40 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base sm:text-lg">Which Flathead Valley areas do you serve?</span>
+              <svg class="accordion-icon w-5 h-5 text-sage flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+                We serve the entire Flathead Valley including Columbia Falls, Whitefish, Kalispell, Bigfork, Polson, Evergreen, West Glacier, Lakeside, Somers, and nearby communities.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-ice/40 rounded-2xl border border-slate-200 shadow-sm">
+            <button type="button" class="accordion-trigger w-full flex items-center justify-between gap-4 p-6 text-left focus:outline-none">
+              <span class="font-display font-bold text-navy text-base sm:text-lg">Do you handle Airbnb &amp; short-term rental turnovers?</span>
+              <svg class="accordion-icon w-5 h-5 text-sage flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <div class="accordion-content">
+              <div class="px-6 pb-6 text-slate-600 text-sm sm:text-base leading-relaxed">
+                Yes! Airbnb turnovers are one of our core specialties. We provide dependable, hotel-ready cleanings tailored to your check-out/check-in windows, plus quick communication if anything needs restocking or attention.
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="py-16 bg-ice/50 text-center">
-      <p class="font-bold text-navy text-lg">Text or WhatsApp Only: (406) 309-4975</p>
-      <div class="mt-4 flex flex-wrap justify-center gap-3">
-        <a href="sms:+14063094975" class="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold">Text SMS</a>
-        <button type="button" id="contact-whatsapp-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold">WhatsApp</button>
-        <a href="mailto:shinysolutionsmt@gmail.com" class="px-5 py-2.5 rounded-xl bg-sage text-white text-sm font-semibold">shinysolutionsmt@gmail.com</a>
+    <!-- 9. CONTACT SECTION -->
+    <section id="contact" class="py-20 bg-ice/50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <span class="text-sage-dark font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy mt-2">
+            Contact Shiny Solutions MT
+          </h2>
+          <p class="mt-3 text-slate-600 text-base font-medium">
+            Text or WhatsApp Only: <span class="text-navy font-bold">(406) 309-4975</span>
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <!-- Text / SMS -->
+          <a href="sms:+14063094975" class="group rounded-2xl border border-slate-200 bg-white p-7 text-center hover:border-navy hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-navy text-white mx-auto flex items-center justify-center mb-4 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-navy text-lg">Text (SMS)</h3>
+            <p class="text-navy font-semibold text-base mt-1">(406) 309-4975</p>
+            <p class="text-xs text-slate-500 mt-2">Tap to send us a text message</p>
+          </a>
+
+          <!-- WhatsApp -->
+          <button type="button" id="contact-whatsapp-btn" class="group rounded-2xl border border-slate-200 bg-white p-7 text-center hover:border-emerald-600 hover:shadow-md transition w-full">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white mx-auto flex items-center justify-center mb-4 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.92 11.92 0 005.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41z"/>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-navy text-lg">WhatsApp</h3>
+            <p class="text-emerald-700 font-semibold text-base mt-1">(406) 309-4975</p>
+            <p class="text-xs text-slate-500 mt-2">Tap to chat directly on WhatsApp</p>
+          </button>
+
+          <!-- Email -->
+          <a href="mailto:shinysolutionsmt@gmail.com" class="group rounded-2xl border border-slate-200 bg-white p-7 text-center hover:border-sage hover:shadow-md transition">
+            <div class="w-12 h-12 rounded-xl bg-sage text-white mx-auto flex items-center justify-center mb-4 group-hover:scale-105 transition">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-navy text-lg">Email Us</h3>
+            <p class="text-sage-dark font-semibold text-sm sm:text-base mt-1 break-all">shinysolutionsmt@gmail.com</p>
+            <p class="text-xs text-slate-500 mt-2">Fast response within 24 hours</p>
+          </a>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <a href="https://www.facebook.com/share/1EPGfHtYhE/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-slate-200 bg-white text-navy font-semibold text-sm hover:border-blue-600 hover:text-blue-600 shadow-sm transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+            Facebook: Shiny Solutions MT
+          </a>
+          <a href="https://www.instagram.com/shinysolutionsmt?hvrq=ZGluM292enNqdXNk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl border border-slate-200 bg-white text-navy font-semibold text-sm hover:border-pink-600 hover:text-pink-600 shadow-sm transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            Instagram: @shinysolutionsmt
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-navy text-ice/80 py-10 text-center text-xs">&copy; 2026 Shiny Solutions MT. Flathead Valley, Montana.</footer>
-
-  <button type="button" id="floating-whatsapp-btn" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-600 text-white shadow-xl">WA</button>
-
-  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
-      <div class="flex justify-between items-center mb-4">
-        <h3 class="font-extrabold text-xl text-navy">Estimate Summary Ready!</h3>
-        <button id="close-modal-btn" type="button" class="text-slate-500 font-bold">✕</button>
+  <!-- FOOTER -->
+  <footer class="bg-navy text-ice/80 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <div>
+          <div class="font-display font-extrabold text-lg text-white leading-none mb-2">SHINY SOLUTIONS MT</div>
+          <p class="text-sm text-ice/75 leading-relaxed">
+            Family-owned cleaning business serving the Flathead Valley with 10+ years of experience. Best of Flathead nominee &amp; Best of Columbia Falls winner (2025 &amp; 2026).
+          </p>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-white transition">Services</a></li>
+            <li><a href="#gallery" class="hover:text-white transition">Our Work</a></li>
+            <li><a href="#estimate" class="hover:text-white transition">Estimate Form</a></li>
+            <li><a href="#reviews" class="hover:text-white transition">Reviews</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Q&amp;A</a></li>
+            <li><a href="#contact" class="hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Direct Contact</h4>
+          <p class="text-sm text-ice/85 mb-1">Text or WhatsApp Only: <strong class="text-white">(406) 309-4975</strong></p>
+          <p class="text-sm text-ice/85">Email: <a href="mailto:shinysolutionsmt@gmail.com" class="hover:text-white underline">shinysolutionsmt@gmail.com</a></p>
+        </div>
       </div>
-      <div id="modal-summary-text" class="bg-ice rounded-2xl p-4 text-xs font-mono whitespace-pre-wrap mb-4"></div>
-      <div class="flex flex-col sm:flex-row gap-2">
-        <button id="copy-summary-btn" type="button" class="flex-1 py-3 rounded-xl border font-semibold text-sm"><span id="copy-btn-label">Copy Summary</span></button>
-        <a id="sms-send-btn" href="sms:+14063094975" class="flex-1 py-3 rounded-xl bg-navy text-white text-center font-semibold text-sm">Send SMS</a>
-        <button id="whatsapp-send-btn" type="button" class="flex-1 py-3 rounded-xl bg-emerald-600 text-white font-semibold text-sm">Send WhatsApp</button>
+      <div class="pt-8 text-center text-xs text-ice/60">
+        &copy; 2026 Shiny Solutions MT. All rights reserved. Flathead Valley, Montana.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. FLOATING WHATSAPP BUTTON -->
+  <button type="button" id="floating-whatsapp-btn" aria-label="Message us on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-600 text-white shadow-xl hover:bg-emerald-700 hover:scale-105 transition-all">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.46 0 .1 5.36.1 11.96c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.92 11.92 0 005.82 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.2-3.51-8.41z"/>
+    </svg>
+  </button>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-dark/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-sage/20 text-sage-dark flex items-center justify-center flex-shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-navy">Estimate Summary Ready!</h3>
+            <p class="text-xs text-slate-500">Text or WhatsApp us to confirm your booking</p>
+          </div>
+        </div>
+        <button id="close-modal-btn" type="button" class="text-slate-400 hover:text-navy p-1" aria-label="Close modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="bg-ice rounded-2xl p-4 text-xs sm:text-sm text-slateDark font-mono whitespace-pre-wrap leading-relaxed mb-5" id="modal-summary-text"></div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button id="copy-summary-btn" type="button" class="flex-1 inline-flex items-center justify-center px-4 py-3.5 rounded-xl bg-white border border-slate-300 text-navy font-semibold text-sm hover:bg-ice transition">
+          <span id="copy-btn-label">Copy Summary</span>
+        </button>
+        <a id="sms-send-btn" href="sms:+14063094975" class="flex-1 inline-flex items-center justify-center px-4 py-3.5 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-dark transition">
+          Send via Text (SMS)
+        </a>
+        <button id="whatsapp-send-btn" type="button" class="flex-1 inline-flex items-center justify-center px-4 py-3.5 rounded-xl bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-700 transition">
+          Send via WhatsApp
+        </button>
       </div>
     </div>
   </div>
 
+  <!-- JAVASCRIPT -->
   <script>
-        const WHATSAPP_PHONE = '14063094975';
-    const openWhatsApp = (msg) => window.open('https://api.whatsapp.com/send?phone=' + WHATSAPP_PHONE + '&text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    const WHATSAPP_PHONE = '14063094975';
 
-    document.getElementById('hero-whatsapp-btn').addEventListener('click', () => openWhatsApp('Hi Shiny Solutions MT! I would like to request a cleaning estimate.'));
-    document.getElementById('contact-whatsapp-btn').addEventListener('click', () => openWhatsApp('Hi Shiny Solutions MT! I have a question.'));
-    document.getElementById('floating-whatsapp-btn').addEventListener('click', () => openWhatsApp('Hi Shiny Solutions MT!'));
+    function openWhatsApp(message) {
+      const url = 'https://api.whatsapp.com/send?phone=' + WHATSAPP_PHONE + '&text=' + encodeURIComponent(message);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
 
+    // Wire WhatsApp buttons
+    document.getElementById('hero-whatsapp-btn').addEventListener('click', () => {
+      openWhatsApp('Hi Shiny Solutions MT! I would like to request a cleaning estimate.');
+    });
+    document.getElementById('contact-whatsapp-btn').addEventListener('click', () => {
+      openWhatsApp('Hi Shiny Solutions MT! I have a question about your cleaning services.');
+    });
+    document.getElementById('floating-whatsapp-btn').addEventListener('click', () => {
+      openWhatsApp('Hi Shiny Solutions MT! I would like to ask about booking a cleaning.');
+    });
+
+    // Mobile Menu
     const mobileBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-open-icon');
+    const closeIcon = document.getElementById('menu-close-icon');
+
     mobileBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
-      document.getElementById('menu-open-icon').classList.toggle('hidden');
-      document.getElementById('menu-close-icon').classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
     });
-    document.querySelectorAll('.mobile-link').forEach((l) => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        openIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
 
-    document.querySelectorAll('.accordion-trigger').forEach((t) => t.addEventListener('click', () => {
-      const item = t.parentElement;
-      const active = item.classList.contains('active');
-      document.querySelectorAll('.accordion-item').forEach((el) => el.classList.remove('active'));
-      if (!active) item.classList.add('active');
-    }));
+    // Q&A Accordion
+    document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.parentElement;
+        const isActive = item.classList.contains('active');
+        document.querySelectorAll('.accordion-item').forEach((el) => el.classList.remove('active'));
+        if (!isActive) item.classList.add('active');
+      });
+    });
 
+    // Form Elements
     const citySelect = document.getElementById('city');
     const otherCityWrapper = document.getElementById('other-city-wrapper');
     const otherCityInput = document.getElementById('otherCity');
@@ -373,73 +1092,211 @@
     const prefDateInput = document.getElementById('preferred-date');
     const prefTimeSelect = document.getElementById('preferred-time');
 
-    const serviceLabels = { standard: 'Standard', deep: 'Deep Clean', move: 'Move-In / Out', airbnb: 'Airbnb Turnover', commercial: 'Commercial' };
-    const serviceMultipliers = { standard: 1.0, deep: 1.4, move: 1.5, airbnb: 1.0, commercial: 1.0 };
+    const estPriceEl = document.getElementById('estimate-price');
+    const estSubtitleEl = document.getElementById('estimate-subtitle');
+    const estNoteEl = document.getElementById('estimate-note');
 
-    window.selectServicePreset = (key) => {
-      const r = document.querySelector(`input[name="serviceType"][value="${key}"]`);
-      if (r) { r.checked = true; updateEstimate(); }
-      document.getElementById('estimate').scrollIntoView({ behavior: 'smooth' });
+    const sumLocationEl = document.getElementById('sum-location');
+    const sumSizeEl = document.getElementById('sum-size');
+    const sumServiceEl = document.getElementById('sum-service');
+    const sumFreqEl = document.getElementById('sum-frequency');
+    const sumDateEl = document.getElementById('sum-date');
+    const sumPetsEl = document.getElementById('sum-pets');
+    const sumAddonsEl = document.getElementById('sum-addons');
+
+    const serviceLabels = {
+      standard: 'Standard',
+      deep: 'Deep Clean',
+      move: 'Move-In / Out',
+      airbnb: 'Airbnb Turnover',
+      commercial: 'Commercial',
     };
 
-    document.getElementById('bed-minus').addEventListener('click', () => { let v = parseInt(bedInput.value, 10) || 1; if (v > 1) { v--; bedInput.value = v; bedDisplay.textContent = v; updateEstimate(); } });
-    document.getElementById('bed-plus').addEventListener('click', () => { let v = parseInt(bedInput.value, 10) || 1; if (v < 6) { v++; bedInput.value = v; bedDisplay.textContent = v === 6 ? '6+' : v; updateEstimate(); } });
-    document.getElementById('bath-minus').addEventListener('click', () => { let v = parseInt(bathInput.value, 10) || 1; if (v > 1) { v--; bathInput.value = v; bathDisplay.textContent = v; updateEstimate(); } });
-    document.getElementById('bath-plus').addEventListener('click', () => { let v = parseInt(bathInput.value, 10) || 1; if (v < 5) { v++; bathInput.value = v; bathDisplay.textContent = v === 5 ? '5+' : v; updateEstimate(); } });
+    const serviceMultipliers = {
+      standard: 1.0,
+      deep: 1.4,
+      move: 1.5,
+      airbnb: 1.0,
+      commercial: 1.0,
+    };
 
-    citySelect.addEventListener('change', () => { otherCityWrapper.classList.toggle('hidden', citySelect.value !== 'Other'); updateEstimate(); });
-    [otherCityInput, prefDateInput, prefTimeSelect].forEach((el) => el.addEventListener('input', updateEstimate));
-    document.querySelectorAll('input[name="serviceType"], input[name="frequency"], input[name="pets"], input[name="addons"]').forEach((el) => el.addEventListener('change', updateEstimate));
+    window.selectServicePreset = function (serviceKey) {
+      const radio = document.querySelector(`input[name="serviceType"][value="${serviceKey}"]`);
+      if (radio) {
+        radio.checked = true;
+        updateEstimate();
+      }
+      document.getElementById('estimate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
 
-    const getLocation = () => (citySelect.value === 'Other' ? (otherCityInput.value.trim() || 'Other') : (citySelect.value || 'Not selected'));
+    // Bedrooms counter (1 to 6+)
+    document.getElementById('bed-minus').addEventListener('click', () => {
+      let val = parseInt(bedInput.value, 10) || 1;
+      if (val > 1) {
+        val -= 1;
+        bedInput.value = val;
+        bedDisplay.textContent = val;
+        updateEstimate();
+      }
+    });
+    document.getElementById('bed-plus').addEventListener('click', () => {
+      let val = parseInt(bedInput.value, 10) || 1;
+      if (val < 6) {
+        val += 1;
+        bedInput.value = val;
+        bedDisplay.textContent = val === 6 ? '6+' : val;
+        updateEstimate();
+      }
+    });
+
+    // Bathrooms counter (1 to 5+)
+    document.getElementById('bath-minus').addEventListener('click', () => {
+      let val = parseInt(bathInput.value, 10) || 1;
+      if (val > 1) {
+        val -= 1;
+        bathInput.value = val;
+        bathDisplay.textContent = val;
+        updateEstimate();
+      }
+    });
+    document.getElementById('bath-plus').addEventListener('click', () => {
+      let val = parseInt(bathInput.value, 10) || 1;
+      if (val < 5) {
+        val += 1;
+        bathInput.value = val;
+        bathDisplay.textContent = val === 5 ? '5+' : val;
+        updateEstimate();
+      }
+    });
+
+    // Location & dynamic listeners
+    citySelect.addEventListener('change', () => {
+      if (citySelect.value === 'Other') {
+        otherCityWrapper.classList.remove('hidden');
+      } else {
+        otherCityWrapper.classList.add('hidden');
+        document.getElementById('error-otherCity').classList.add('hidden');
+      }
+      document.getElementById('error-city').classList.add('hidden');
+      updateEstimate();
+    });
+    otherCityInput.addEventListener('input', updateEstimate);
+    prefDateInput.addEventListener('change', updateEstimate);
+    prefTimeSelect.addEventListener('change', updateEstimate);
+
+    document.querySelectorAll('input[name="serviceType"], input[name="frequency"], input[name="pets"], input[name="addons"]').forEach((el) => {
+      el.addEventListener('change', updateEstimate);
+    });
+
+    function getSelectedLocation() {
+      if (citySelect.value === 'Other') return otherCityInput.value.trim() || 'Other';
+      return citySelect.value || 'Not selected';
+    }
 
     function calculateEstimate() {
       const beds = parseInt(bedInput.value, 10) || 1;
       const baths = parseInt(bathInput.value, 10) || 1;
       const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
       const pets = document.querySelector('input[name="pets"]:checked').value;
-      if (serviceType === 'commercial') return { isCustom: true, total: 0 };
-      let addons = 0;
-      document.querySelectorAll('input[name="addons"]:checked').forEach((cb) => { addons += parseInt(cb.dataset.price, 10) || 0; });
-      if (pets === 'Yes') addons += 25;
-      return { isCustom: false, total: Math.round((130 + beds * 35 + baths * 40) * (serviceMultipliers[serviceType] || 1) + addons) };
+
+      if (serviceType === 'commercial') {
+        return { isCustom: true, total: 0 };
+      }
+
+      const baseTotal = 130 + beds * 35 + baths * 40;
+      const multiplied = baseTotal * (serviceMultipliers[serviceType] || 1.0);
+
+      let addonsTotal = 0;
+      document.querySelectorAll('input[name="addons"]:checked').forEach((cb) => {
+        addonsTotal += parseInt(cb.dataset.price, 10) || 0;
+      });
+      if (pets === 'Yes') addonsTotal += 25;
+
+      return { isCustom: false, total: Math.round(multiplied + addonsTotal) };
     }
 
     function updateEstimate() {
       const serviceType = document.querySelector('input[name="serviceType"]:checked').value;
       const frequency = document.querySelector('input[name="frequency"]:checked').value;
       const pets = document.querySelector('input[name="pets"]:checked').value;
-      const addons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map((cb) => cb.dataset.label);
+      const selectedAddons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map((cb) => cb.dataset.label);
+
       const est = calculateEstimate();
-      document.getElementById('estimate-subtitle').textContent = est.isCustom ? 'Commercial Cleaning' : 'Estimated Total';
-      document.getElementById('estimate-price').textContent = est.isCustom ? 'Custom Quote' : `$${est.total}`;
-      document.getElementById('sum-location').textContent = getLocation();
-      document.getElementById('sum-size').textContent = `${bedDisplay.textContent} Bed / ${bathDisplay.textContent} Bath`;
-      document.getElementById('sum-service').textContent = serviceLabels[serviceType];
-      document.getElementById('sum-frequency').textContent = frequency;
-      document.getElementById('sum-date').textContent = prefDateInput.value ? `${prefDateInput.value} (req.)` : 'Flexible';
-      document.getElementById('sum-pets').textContent = pets === 'Yes' ? 'Yes (+$25)' : 'No';
-      document.getElementById('sum-addons').textContent = addons.length ? addons.join(', ') : 'None';
+      if (est.isCustom) {
+        estSubtitleEl.textContent = 'Commercial Cleaning';
+        estPriceEl.textContent = 'Custom Quote';
+        estNoteEl.textContent = 'Submit your details for a tailored commercial quote.';
+      } else {
+        estSubtitleEl.textContent = 'Estimated Total';
+        estPriceEl.textContent = `$${est.total}`;
+        estNoteEl.textContent = 'Base $130 + $35/bed + $40/bath. Final quote confirmed after review.';
+      }
+
+      sumLocationEl.textContent = getSelectedLocation();
+      sumSizeEl.textContent = `${bedDisplay.textContent} Bed / ${bathDisplay.textContent} Bath`;
+      sumServiceEl.textContent = serviceLabels[serviceType];
+      sumFreqEl.textContent = frequency;
+      sumDateEl.textContent = prefDateInput.value ? `${prefDateInput.value} (req.)` : 'Flexible';
+      sumPetsEl.textContent = pets === 'Yes' ? 'Yes (+$25)' : 'No';
+      sumAddonsEl.textContent = selectedAddons.length ? selectedAddons.join(', ') : 'None';
     }
+
     updateEstimate();
 
+    // Form Submission & Modal
     const bookingForm = document.getElementById('booking-form');
     const modal = document.getElementById('confirmation-modal');
+    const modalSummaryText = document.getElementById('modal-summary-text');
+    const smsSendBtn = document.getElementById('sms-send-btn');
+    const whatsappSendBtn = document.getElementById('whatsapp-send-btn');
+    const copySummaryBtn = document.getElementById('copy-summary-btn');
+    const copyBtnLabel = document.getElementById('copy-btn-label');
+
     let latestSummary = '';
 
-    bookingForm.addEventListener('submit', (e) => {
+    bookingForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      let ok = true;
-      const showErr = (id, cond) => { document.getElementById(id).classList.toggle('hidden', cond); if (!cond) ok = false; };
-      showErr('error-city', !!citySelect.value);
-      showErr('error-otherCity', citySelect.value !== 'Other' || !!otherCityInput.value.trim());
+      let isValid = true;
+
+      if (!citySelect.value) {
+        document.getElementById('error-city').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-city').classList.add('hidden');
+      }
+
+      if (citySelect.value === 'Other' && !otherCityInput.value.trim()) {
+        document.getElementById('error-otherCity').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-otherCity').classList.add('hidden');
+      }
+
       const fullName = document.getElementById('fullName').value.trim();
+      if (!fullName) {
+        document.getElementById('error-fullName').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-fullName').classList.add('hidden');
+      }
+
       const phone = document.getElementById('phone').value.trim();
+      if (!phone || phone.replace(/\D/g, '').length < 7) {
+        document.getElementById('error-phone').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-phone').classList.add('hidden');
+      }
+
       const referral = document.getElementById('referral').value;
-      showErr('error-fullName', !!fullName);
-      showErr('error-phone', phone.replace(/\D/g, '').length >= 7);
-      showErr('error-referral', !!referral);
-      if (!ok) return;
+      if (!referral) {
+        document.getElementById('error-referral').classList.remove('hidden');
+        isValid = false;
+      } else {
+        document.getElementById('error-referral').classList.add('hidden');
+      }
+
+      if (!isValid) return;
 
       const est = calculateEstimate();
       const email = document.getElementById('email').value.trim() || 'Not provided';
@@ -449,47 +1306,100 @@
       const notes = document.getElementById('notes').value.trim() || 'None';
       const prefDate = prefDateInput.value || 'Not specified';
       const prefTime = prefTimeSelect.value || 'Flexible / Anytime';
-      const addons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map((cb) => cb.dataset.label);
+      const selectedAddons = Array.from(document.querySelectorAll('input[name="addons"]:checked')).map((cb) => cb.dataset.label);
 
       latestSummary = [
         'SHINY SOLUTIONS MT — ESTIMATE REQUEST',
+        '-------------------------------------',
         `Estimate: ${est.isCustom ? 'Custom Commercial Quote' : '$' + est.total}`,
-        `Location: ${getLocation()}`,
-        `Size: ${bedDisplay.textContent} Bed / ${bathDisplay.textContent} Bath`,
+        `Location: ${getSelectedLocation()}`,
+        `Size: ${bedDisplay.textContent} Bedrooms / ${bathDisplay.textContent} Bathrooms`,
         `Service: ${serviceLabels[serviceType]}`,
         `Frequency: ${frequency}`,
         `Preferred Date: ${prefDate} (not guaranteed)`,
         `Preferred Time: ${prefTime}`,
         `Pets: ${pets}`,
-        `Add-Ons: ${addons.length ? addons.join(', ') : 'None'}`,
-        `Name: ${fullName}`, `Phone: ${phone}`, `Email: ${email}`, `Referral: ${referral}`, `Notes: ${notes}`
+        `Add-Ons: ${selectedAddons.length ? selectedAddons.join(', ') : 'None'}`,
+        '-------------------------------------',
+        `Name: ${fullName}`,
+        `Phone: ${phone}`,
+        `Email: ${email}`,
+        `Heard About Us: ${referral}`,
+        `Notes: ${notes}`,
       ].join('\n');
 
-      const fd = new FormData(bookingForm);
-      fd.set('estimated_price', document.getElementById('estimate-price').textContent.trim());
-      fd.set('summary', latestSummary);
-      fd.set('_subject', 'New Estimate Request - Shiny Solutions MT');
-      if (email !== 'Not provided') fd.set('_replyto', email); else fd.set('email', 'shinysolutionsmt@gmail.com');
+      const formData = new FormData(bookingForm);
+      formData.set('estimated_price', document.getElementById('estimate-price').textContent.trim());
+      formData.set('summary', latestSummary);
+      formData.set('_subject', 'New Estimate Request - Shiny Solutions MT');
+      if (email !== 'Not provided') {
+        formData.set('_replyto', email);
+      } else {
+        formData.set('email', 'shinysolutionsmt@gmail.com');
+      }
 
-      fetch('https://formspree.io/f/mqpbwgna', { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true }).catch(() => {});
+      fetch('https://formspree.io/f/mqpbwgna', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' },
+        keepalive: true
+      }).catch(() => {});
 
-      document.getElementById('modal-summary-text').textContent = latestSummary;
-      document.getElementById('sms-send-btn').href = `sms:+14063094975?body=${encodeURIComponent(latestSummary)}`;
+      modalSummaryText.textContent = latestSummary;
+      smsSendBtn.href = `sms:+14063094975?body=${encodeURIComponent(latestSummary)}`;
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     });
 
-    document.getElementById('whatsapp-send-btn').addEventListener('click', () => openWhatsApp(latestSummary));
-    document.getElementById('close-modal-btn').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
-    document.getElementById('copy-summary-btn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(latestSummary);
-      document.getElementById('copy-btn-label').textContent = 'Copied!';
+    whatsappSendBtn.addEventListener('click', () => {
+      openWhatsApp(latestSummary);
     });
 
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+
+    copySummaryBtn.addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = latestSummary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        copyBtnLabel.textContent = 'Copied!';
+        setTimeout(() => { copyBtnLabel.textContent = 'Copy Summary'; }, 2000);
+      } catch (err) {
+        copyBtnLabel.textContent = 'Copy failed';
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Newsletter signup feedback
     document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const res = await fetch(e.target.action, { method: 'POST', body: new FormData(e.target), headers: { Accept: 'application/json' } });
-      if (res.ok) { e.target.reset(); document.getElementById('newsletter-success').classList.remove('hidden'); }
+      const form = e.target;
+      try {
+        const response = await fetch('https://formspree.io/f/mbgyqprj', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+          form.reset();
+          document.getElementById('newsletter-success').classList.remove('hidden');
+        }
+      } catch (err) {
+        // Silently handle network errors
+      }
     });
   </script>
 </body>
